@@ -1,0 +1,528 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Logic Nearshore Estrategia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: propuesta para el cliente, clara y segura
+   IDEA un plan de despliegue: la estrategia como hoja de ruta de 12 semanas que lleva de la vacante al contrato
+   PICTURE la hoja de ruta de 12 semanas a escala, con hitos de lanzamiento; al pulsar una fase se ve su detalle
+   COLOUR azul de marca #0B1E39 como campo dominante, blanco, amarillo #F6A821 como acento, azul pálido de apoyo
+   TYPE Plus Jakarta Sans + Inter
+   LAYOUT portada marino a todo el ancho: título y cifras arriba, hoja de ruta debajo; secciones en bandas alternas; en móvil todo apilado y la ruta en vertical */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08162b);
+--soft:light-dark(#eef2fb,#10223d);
+--ink:light-dark(#0e1838,#e8ecf8);
+--mute:light-dark(#4a5578,#a9b3d3);
+--line:light-dark(#d5dcee,#24395a);
+--navy:#0B1E39;--navy2:#16304f;
+--or:#F6A821;--or-ink:light-dark(#9a6200,#F6A821);
+--ok:light-dark(#11795a,#4fd1a3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--or-ink)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--soft)}
+.lead{font-size:18px;color:var(--mute);max-width:68ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);border-bottom:1px solid #ffffff22;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:6}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#d8def2;text-decoration:none;font-size:14px;font-weight:500;padding:12px 10px;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:#fff;border-color:var(--or)}
+.hero{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px)}
+.brand{font-family:"Plus Jakarta Sans";font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:28px}
+.brand i{width:14px;height:14px;background:var(--or);border-radius:3px;display:inline-block}
+.brand span{font-weight:500;color:#aeb8da}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(34px,4.6vw,52px);max-width:16ch}
+.hero .lead{color:#c9d1ee;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--navy2);border-radius:10px;padding:14px}
+.stat b{display:block;font-family:"Plus Jakarta Sans";font-size:clamp(26px,3vw,34px);color:#fff;white-space:nowrap}
+.stat small{display:block;color:#bfc8e8;font-size:13px;line-height:1.35;margin-top:4px}
+.road{margin-top:36px}
+.road-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.road-h h3{color:#fff}
+.road-h span{color:#aeb8da;font-size:14px}
+.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:13px;color:#aeb8da;margin-bottom:4px}
+.weeks div{padding:2px 4px;border-left:1px solid #ffffff33;white-space:nowrap;overflow:hidden}
+.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ph{appearance:none;border:0;cursor:pointer;text-align:left;font:inherit;color:#fff;background:#1c3657;border-radius:8px;padding:12px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s}
+.ph:hover{background:#264469}
+.ph[aria-pressed=true]{background:var(--or);color:#0B1E39}
+.ph small{font-size:13px;opacity:.85}
+.ph strong{font-family:"Plus Jakarta Sans";font-size:16px;line-height:1.15}
+.ph:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.miles{position:relative;height:30px;margin-top:6px}
+.mile{position:absolute;top:0;transform:translateX(-1px);border-left:2px solid var(--or);padding-left:6px;font-size:13px;color:#fcd98f;white-space:nowrap;line-height:1.2}
+.mile.r{transform:translateX(-100%);border-left:0;border-right:2px solid var(--or);padding:0 6px 0 0}
+.detail{margin-top:14px;background:#ffffff0f;border:1px solid #ffffff22;border-radius:10px;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.detail h4{margin:0 0 4px;font-size:13px;color:#f9c25f;font-weight:600}
+.detail p{margin:0;color:#e3e8f8;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.alt .card{background:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{white-space:nowrap;font-weight:600}
+.src{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--soft);border-radius:4px;overflow:hidden}
+.alt .bar .t{background:var(--bg)}
+.bar .t i{display:block;height:100%;background:var(--navy2);border-radius:4px}
+:root .bar:first-child .t i{background:var(--or)}
+.bar b{text-align:right;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.seg button{appearance:none;font:inherit;font-size:15px;font-weight:500;padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--or);color:#0B1E39;border-color:var(--or)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--or);color:#0B1E39;border-color:var(--or)}}
+.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comp .card h3{font-size:17px}
+.comp .ex{font-size:14px;color:var(--mute);margin-bottom:10px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:15px}
+.vs div{border-top:3px solid var(--line);padding-top:8px}
+.vs div.us{border-color:var(--or)}
+.vs small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.quote{font-family:"Plus Jakarta Sans";font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3;border-left:4px solid var(--or);padding-left:18px;margin:8px 0 24px;max-width:46ch}
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pillars .card{padding:14px}
+.pillars h3{font-size:16px;color:var(--or-ink)}
+.pillars p{font-size:15px;margin:0 0 8px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--or-ink);font-size:20px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--mute)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+select,input[type=number]{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;max-width:22em}
+input[type=range]{width:100%;accent-color:var(--or);height:32px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.out div{background:var(--soft);border-radius:10px;padding:14px}
+.out b{display:block;font-family:"Plus Jakarta Sans";font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.out small{color:var(--mute);font-size:13px}
+.cmp{margin-top:16px}
+.cmp .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.cmp .t{height:26px}
+.cmp .t i{display:block;height:100%;border-radius:4px;background:var(--or);transition:width .3s}
+.cmp .row.es .t i{background:repeating-linear-gradient(135deg,var(--mute) 0 6px,color-mix(in srgb,var(--mute) 60%,transparent) 6px 12px)}
+.cmp b{text-align:right;white-space:nowrap}
+.warn{font-size:14px;background:color-mix(in srgb,var(--or) 12%,transparent);border-left:3px solid var(--or);padding:10px 12px;border-radius:4px;color:var(--ink)}
+.persona{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start}
+.avatar{background:var(--navy);color:#fff;border-radius:14px;padding:22px}
+.avatar .ini{width:64px;height:64px;border-radius:50%;background:var(--or);color:#0B1E39;display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:26px;margin-bottom:14px}
+.avatar h3{color:#fff}
+.avatar p{color:#c9d1ee;font-size:15px}
+.avatar .msg{font-family:"Plus Jakarta Sans";font-weight:700;font-size:18px;color:#fcd98f;margin:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facts div{border-top:1px solid var(--line);padding-top:10px}
+.facts small{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.c-Alta{background:var(--or);color:#0B1E39}
+.c-Media{background:var(--navy2);color:#fff}
+.c-Baja{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.c-No{background:transparent;color:var(--mute);border:1px dashed var(--mute)}
+.mix{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:10px 0 14px}
+.mix div{display:flex;align-items:center;padding-left:10px;font-weight:700;font-size:15px;color:#fff;white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.legend div{border-left:4px solid;padding-left:10px;font-size:15px}
+.legend b{display:block}
+.legend span{color:var(--mute);font-size:14px}
+ol.anch{padding-left:20px;margin:0}
+ol.anch li{margin-bottom:8px}
+.prio{display:grid;gap:10px}
+.prio .card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.prio .num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px}
+.prio .card:first-child .num{background:var(--or);color:#0B1E39}
+.prio p{margin:0;font-size:15px;color:var(--mute)}
+.funnel td:first-child{white-space:nowrap;color:var(--mute);font-size:14px}
+.funnel td.v{font-family:"Plus Jakarta Sans";font-weight:700;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps label{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:16px;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.steps input{width:20px;height:20px;margin-top:2px;accent-color:var(--or);flex:none}
+.steps input:checked+span{text-decoration:line-through;color:var(--mute)}
+.prog{font-size:14px;color:var(--mute);margin-bottom:10px}
+.qs{padding-left:20px;margin:0}
+.qs li{margin-bottom:10px}
+footer{background:var(--navy);color:#c9d1ee;font-size:14px}
+footer h3{color:#fff;font-size:16px}
+footer ul{padding-left:18px;margin:8px 0 0;columns:2;column-gap:40px}
+footer li{margin-bottom:6px;break-inside:avoid}
+@media(max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars .card:last-child{grid-column:1/-1}}
+@media(max-width:820px){.top,.sim,.persona{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.weeks,.miles{display:none}
+.phases{grid-template-columns:minmax(0,1fr)}
+.ph{min-height:0;flex-direction:row;align-items:baseline;gap:12px;justify-content:flex-start}
+.ph small{flex:none;width:7.5em}
+.grid2,.comp,.facts,.legend{grid-template-columns:minmax(0,1fr)}
+.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.stat{padding:10px}
+.vs{grid-template-columns:minmax(0,1fr)}
+.pillars{grid-template-columns:minmax(0,1fr)}
+.bar{grid-template-columns:7.5em minmax(0,1fr) 3.4em}
+.cmp .row{grid-template-columns:6.5em minmax(0,1fr) 6em}
+footer ul{columns:1}
+table{font-size:13px}th,td{padding:8px 6px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}.stack td{text-align:right}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<nav aria-label="Secciones"><div class="wrap" id="nav">
+<a href="#inicio">Inicio</a><a href="#posicionamiento">Posicionamiento</a><a href="#tarifas">Tarifas</a><a href="#publico">Público</a><a href="#canales">Canales</a><a href="#contenidos">Contenidos</a><a href="#publicidad">Publicidad</a><a href="#kpis">KPIs</a><a href="#pasos">Próximos pasos</a>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="wrap">
+<div class="brand"><i></i>Logic Nearshore <span>· Estrategia de comunicación España · diciembre 2026</span></div>
+<div class="top">
+<div>
+<h1>La forma más rápida y segura de sumar talento IT al equipo</h1>
+<p class="lead">Programadores y técnicos IT en 72 horas, con contrato, factura y RGPD de una empresa española. La estrategia se centra en construir confianza.</p>
+</div>
+<div class="stats">
+<div class="stat"><b>72 h</b><small>para presentar candidatos preseleccionados</small></div>
+<div class="stat"><b>15 días</b><small>de prueba con sustitución garantizada</small></div>
+<div class="stat"><b>4-24</b><small>meses de contrato, con empresa española</small></div>
+</div>
+</div>
+
+<div class="road">
+<div class="road-h"><h3>Hoja de ruta de las primeras 12 semanas</h3><span>Desde el 11 de enero de 2027 · pulsa una fase</span></div>
+<div class="weeks" id="weeks"></div>
+<div class="phases" id="phases"></div>
+<div class="miles" id="miles"></div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div>
+</div></header>
+
+<section class="band alt" id="posicionamiento"><div class="wrap">
+<h2>Contrato español, coste latinoamericano</h2>
+<p class="lead">El diferencial no es solo el precio. Es la combinación de contratar con una sociedad española, hablar el mismo idioma y tener solape horario real.</p>
+<div class="pillars" style="margin-top:20px" id="pillars"></div>
+<div class="grid2" style="margin-top:36px">
+<div>
+<h3>Respuestas a las objeciones</h3>
+<div id="obj"></div>
+</div>
+<div>
+<h3>Lemas candidatos</h3>
+<p class="quote" style="font-size:20px;margin-bottom:12px">Tu equipo IT en Latinoamérica. Tu contrato en España.</p>
+<p class="quote" style="font-size:20px;margin-bottom:12px">El programador que necesitas, en 72 horas.</p>
+<p class="quote" style="font-size:20px">Talento IT en tu idioma y en tu horario.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tarifas"><div class="wrap">
+<h2>Precio visible desde 1.600 € al mes</h2>
+<p class="lead">Tarifas de la calculadora web, sin impuestos. Contratos de 4 a 24 meses; el pago inicial es el primer mes más una fianza de una mensualidad.</p>
+<div class="sim" style="margin-top:12px">
+<div class="card">
+<label for="prof">Perfil</label>
+<select id="prof"></select>
+<label for="months">Duración del contrato: <span id="mlab"></span></label>
+<input type="range" id="months" min="4" max="24" step="1" value="12">
+<label for="margin">Margen estimado para Logic Nearshore (%)</label>
+<input type="number" id="margin" min="0" max="90" step="1" value="25" inputmode="numeric">
+<p class="src" style="margin-top:6px">El 25 % es un valor de ejemplo: el margen real por perfil está pendiente de confirmar.</p>
+</div>
+<div>
+<div class="out">
+<div><small>Tarifa mensual</small><b id="oMonth"></b></div>
+<div><small>Total del contrato</small><b id="oTotal"></b></div>
+<div><small>Pago inicial</small><b id="oInit"></b></div>
+<div><small>Margen del contrato</small><b id="oMargin"></b></div>
+<div><small>Coste máximo por cliente (regla 3×)</small><b id="oCac"></b></div>
+</div>
+<div class="cmp" id="cmp"></div>
+</div>
+</div>
+<div class="grid2" style="margin-top:32px">
+<div>
+<h3>Qué falta en la web antes de lanzar campañas</h3>
+<ul style="padding-left:20px;margin:6px 0 0">
+<li>Ejemplos de perfiles y tecnologías</li>
+<li>Tarifas "desde" visibles sin abrir la calculadora</li>
+<li>Casos o testimonios de clientes</li>
+<li>Enlaces a redes sociales y un único email de contacto</li>
+</ul>
+</div>
+<p class="warn" style="align-self:start">Sin prueba social, la publicidad pagada convertirá peor. Estos huecos se cubren en las semanas 1 y 2 de la hoja de ruta.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="publico"><div class="wrap">
+<h2>Tres personas deciden la compra; Laura va primero</h2>
+<p class="lead">La CTO de pyme tecnológica es la prioridad de los primeros seis meses: decide rápido y tiene el problema más urgente.</p>
+<div class="seg" role="group" aria-label="Buyer persona" id="ptabs"></div>
+<div class="persona" id="persona"></div>
+<p class="src" style="margin-top:20px">Influenciador secundario: RRHH y talent acquisition. Merecen contenido propio (comparativas de coste y tiempo de contratación), pero no son el primer objetivo de la publicidad.</p>
+</div></section>
+
+<section class="band" id="canales"><div class="wrap">
+<h2>LinkedIn como eje, Google y ChatGPT para quien ya busca, email para cerrar</h2>
+<p class="lead">Con pocos canales bien llevados se cubre casi todo el público objetivo. Instagram, TikTok y X quedan fuera por ahora.</p>
+<div class="seg" role="group" aria-label="Filtrar por prioridad" id="cfilter"></div>
+<div class="scroll">
+<table class="stack" id="ctable">
+<thead><tr><th>Canal</th><th>Prioridad</th><th>Rol</th><th>Frecuencia</th><th>Responsable</th></tr></thead>
+<tbody></tbody></table>
+</div>
+<div class="grid2" style="margin-top:28px">
+<div class="card"><h3>Dos audiencias, dos mensajes</h3><p style="margin:0">La captación de profesionales en Latinoamérica va aparte: una sección "Trabaja con nosotros" en la web y, si el volumen lo pide, una página propia para candidatos. Así el perfil de empresa habla solo a clientes españoles.</p></div>
+<div class="card"><h3>Primeros pasos técnicos</h3><p style="margin:0">Crear la página de empresa en LinkedIn y enlazarla desde la web, instalar LinkedIn Insight Tag y Google Tag con conversiones (calculadora, formulario, contrato iniciado) y unificar el email de contacto.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="contenidos"><div class="wrap">
+<h2>Cuatro pilares de contenido y un calendario de 12 semanas</h2>
+<p class="lead">Cada pieza larga se trocea en 4 a 6 publicaciones de LinkedIn para no producir de cero cada semana.</p>
+<div class="mix" id="mix" role="img" aria-label="Reparto 40, 25, 20 y 15 por ciento"></div>
+<div class="legend" id="legend"></div>
+<div class="grid2" style="margin-top:32px">
+<div>
+<h3>Piezas ancla del primer trimestre</h3>
+<ol class="anch">
+<li>Guía descargable: "Cómo contratar programadores en Latinoamérica sin riesgos legales ni sorpresas"</li>
+<li>Comparativa de costes España vs nearshore por perfil</li>
+<li>Dos o tres casos de cliente con datos de alta, ahorro y permanencia</li>
+<li>Vídeo de 90 segundos que explica el proceso con la calculadora</li>
+</ol>
+</div>
+<div class="card">
+<h3>Ritmo semanal</h3>
+<p style="margin:0">3 posts de página, 2 o 3 posts por fundador o comercial, 1 pieza reutilizable con datos propios y respuesta a comentarios en menos de 24 horas. El detalle semana a semana está en la <a href="#inicio">hoja de ruta</a> de la portada.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="publicidad"><div class="wrap">
+<h2>Una prueba de 3 meses y escalar solo lo que sea rentable</h2>
+<p class="lead">La inversión la decide Logic Nearshore. Esta estrategia fija el orden de los canales, los formatos y las reglas para repartir lo que se invierta.</p>
+<div class="grid2" style="margin-top:12px">
+<div class="prio" id="prio"></div>
+<div>
+<div class="card" style="margin-bottom:12px">
+<h3>Referencias de coste</h3>
+<table><tbody>
+<tr><td>CPC medio LinkedIn Ads</td><td class="n">~5-6 €</td></tr>
+<tr><td>Conversión de formularios nativos LinkedIn</td><td class="n">~13 %</td></tr>
+<tr><td>Coste por lead LinkedIn, mejor caso</td><td class="n">~40-50 €</td></tr>
+<tr><td>CPC Google en estas búsquedas (estimación propia)</td><td class="n">2-6 €</td></tr>
+</tbody></table>
+<p class="src" style="margin:8px 0 0">Dreamdata 2026 y The Ad Spend. El CPC de Google se confirma con el Planificador de palabras clave antes de lanzar. ChatGPT Ads aún no tiene referencias de coste fiables en España: se fijan con la propia prueba.</p>
+</div>
+<div class="card" style="margin-bottom:12px">
+<h3>ChatGPT Ads: cómo funciona en España</h3>
+<ul style="padding-left:20px;margin:6px 0 0;font-size:15px">
+<li><b>Disponible</b> en España desde el 24 de agosto de 2026, y con compra directa en el Ads Manager de OpenAI (ads.openai.com) desde el 31 de agosto, sin pasar por agencia.</li>
+<li><b>Formato:</b> enlace patrocinado, señalado como tal, debajo de la respuesta. No se puede comprar una mención dentro de la respuesta.</li>
+<li><b>Quién lo ve:</b> adultos con los planes Free y Go. Quien paga Plus, Pro, Business o Enterprise no ve anuncios, así que parte de los decisores de empresa no estará expuesta.</li>
+<li><b>Segmentación:</b> por el contexto de la conversación, descrito en lenguaje natural, y por ubicación. En la UE no hay audiencias personalizadas.</li>
+<li><b>Compra:</b> puja por CPM, CPC o por conversión. La plataforma exige un presupuesto diario mínimo, medido como media semanal.</li>
+<li><b>Medición:</b> píxel y Conversions API de OpenAI, con datos agregados. Conviene medir la conversión en la propia web.</li>
+<li><b>Normas:</b> prohíbe anunciar ofertas de empleo individuales y revisa anunciante, creatividades y página de destino, que debe poder rastrearse. Los anuncios deben hablar a empresas, nunca a candidatos.</li>
+</ul>
+<p class="src" style="margin:8px 0 0">Canal nuevo y sin casos B2B contrastados: se trata como prueba y solo se mantiene si su coste por oportunidad compite con Google y LinkedIn.</p>
+</div>
+<h3>Reglas de optimización</h3>
+<ul style="padding-left:20px;margin:6px 0 0">
+<li>Revisión semanal de términos y exclusión de "trabajo", "empleo" o "curso", que atraen candidatos y no clientes.</li>
+<li>2 o 3 creatividades por campaña; apagar la peor cada dos semanas.</li>
+<li>Al cierre de la prueba, mover inversión al canal con menor coste por oportunidad.</li>
+<li>Nada en Meta, TikTok ni X para captar clientes por ahora.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="kpis"><div class="wrap">
+<h2>El indicador que manda: contratos firmados al mes</h2>
+<p class="lead">El resto dice en qué paso del embudo se pierde gente. Los volúmenes son orientativos y se recalculan cuando se fije el presupuesto; los costes por lead y por cliente valen como límite.</p>
+<div class="seg" role="group" aria-label="Periodo" id="kper"></div>
+<div class="scroll">
+<table class="funnel stack" id="ktable"><thead><tr><th>Etapa</th><th>KPI</th><th>Objetivo</th><th>Herramienta</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="src" style="margin-top:12px">Un CRM sencillo (HubSpot gratuito o Pipedrive), conversiones en GA4, LinkedIn y Google Ads, y un informe mensual de una página. Si un contrato de 12 meses deja más de 3 veces el coste de adquisición, conviene subir presupuesto.</p>
+</div></section>
+
+<section class="band" id="pasos"><div class="wrap">
+<h2>Las cuatro primeras semanas son de preparación</h2>
+<p class="lead">Sin ellas, la publicidad convertirá mal. Puedes ir marcando lo que esté hecho.</p>
+<div class="grid2" style="margin-top:12px">
+<div>
+<div class="prog" id="prog"></div>
+<ul class="steps" id="steps"></ul>
+</div>
+<div class="card">
+<h3>Preguntas abiertas para afinar</h3>
+<ol class="qs">
+<li>¿Qué presupuesto de publicidad quiere asumir Logic Nearshore para la prueba de 3 meses?</li>
+<li>¿Qué margen deja cada perfil? Es necesario para fijar el coste máximo por cliente.</li>
+<li>¿Hay ya algún cliente o piloto que pueda servir de caso?</li>
+<li>¿Quién llevará el marketing: equipo interno, freelance o agencia?</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h3>Fuentes</h3>
+<ul>
+<li>Web de Logic Nearshore y sus condiciones de contratación</li>
+<li>Demócrata: Manfred Tech Career Report 2026 (noviembre 2026)</li>
+<li>Alcor: salarios de desarrolladores en Latinoamérica 2026 (fuente comercial)</li>
+<li>The Ad Spend: LinkedIn Ads en EMEA (julio 2026, cita Dreamdata 2026)</li>
+<li>LI Solutions: ChatGPT Ads abre el autoservicio en Europa (septiembre 2026)</li>
+<li>Zoopa: ChatGPT Ads en España, qué se puede anunciar (octubre 2026)</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const eur=n=>n.toLocaleString('es-ES',{maximumFractionDigits:0,useGrouping:true})+' €';
+const fmt=n=>{const s=Math.round(n).toString();return s.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'};
+
+/* Hoja de ruta */
+const PH=[
+{w:'1-2',t:'Puesta a punto',li:'Lanzamiento de la página, post de fundadores "por qué existimos" y 3 posts sobre lo difícil que es cubrir una vacante IT.',web:'Completar la web (perfiles, FAQ) e instalar la medición.',pay:'Configuración de campañas y audiencias.'},
+{w:'3-4',t:'El problema',li:'Carrusel "5 señales de que tu vacante IT necesita otra solución" y encuesta sobre tiempo de contratación.',web:'Artículo SEO "Outsourcing de programadores: guía 2027".',pay:'Arranque de Google Ads búsqueda.'},
+{w:'5-6',t:'Cómo funciona',li:'Vídeo del proceso, post sobre contrato español y RGPD, FAQ en carrusel.',web:'Guía descargable y secuencia de 4 emails.',pay:'Arranque de LinkedIn Ads (Lead Gen con la guía).'},
+{w:'7-8',t:'Coste',li:'Comparativa de costes por perfil y post "lo que no te cuentan de contratar un senior en Madrid".',web:'Artículo SEO comparativo y primera newsletter.',pay:'Retargeting a visitantes de la calculadora y arranque de la prueba en ChatGPT Ads.'},
+{w:'9-10',t:'Talento',li:'Perfiles de 3 o 4 profesionales (con permiso) y el día a día del solape horario.',web:'Artículo "Nearshore vs freelance vs consultora".',pay:'Nueva creatividad con perfiles reales.'},
+{w:'11-12',t:'Prueba social',li:'Primer caso de cliente, testimonio en vídeo y resumen de resultados.',web:'Caso publicado en la web y newsletter con el caso.',pay:'Anuncios con el caso; revisión de presupuesto.'}];
+const start=new Date(2027,0,11);
+const dshort=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','');
+const wkDate=i=>{const d=new Date(start);d.setDate(d.getDate()+7*i);return d};
+$('#weeks').innerHTML=Array.from({length:12},(_,i)=>`<div>S${i+1}${i%2?'':' · '+dshort(wkDate(i))}</div>`).join('');
+$('#phases').innerHTML=PH.map((p,i)=>{const a=wkDate(i*2),b=wkDate(i*2+1);b.setDate(b.getDate()+6);return `<button class="ph" data-i="${i}" aria-pressed="${i==0}"><small>Semanas ${p.w}</small><strong>${p.t}</strong></button>`}).join('');
+const M=[{w:2,t:'Google Ads, sem. 3'},{w:4,t:'LinkedIn Ads, sem. 5'},{w:6,t:'ChatGPT Ads, sem. 7'},{w:10,t:'Primer caso, sem. 11'}];
+$('#miles').innerHTML=M.map(m=>`<div class="mile${m.w>8?' r':''}" style="left:${m.w/12*100}%">${m.t}</div>`).join('');
+const showPh=i=>{const p=PH[i];document.querySelectorAll('.ph').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+$('#detail').innerHTML=`<div><h4>LinkedIn (empresa y fundadores)</h4><p>${p.li}</p></div><div><h4>Web y email</h4><p>${p.web}</p></div><div><h4>Publicidad</h4><p>${p.pay}</p></div>`};
+$('#phases').addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)showPh(+b.dataset.i)});
+showPh(0);
+
+/* Posicionamiento */
+const P=[['Rapidez','Candidatos en 48-72 h, incorporación en 7 días.','Proceso publicado en la web'],
+['Seguridad jurídica','Contrato mercantil con empresa española, factura europea, RGPD y NDA.','Logic Solutions Consulting, S.L.'],
+['Encaje cultural','Español nativo, inglés verificado, 6-7 h de diferencia con jornada adaptada para las dailies.','Selección propia'],
+['Flexibilidad sin riesgo','De 4 a 24 meses, sin permanencia, 15 días de prueba, hasta 2 sustituciones.','Condiciones de contratación'],
+['Coste','Desde 1.600 €/mes un técnico IT; precio visible en la calculadora.','Calculadora online']];
+$('#pillars').innerHTML=P.map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p><div class="src">${p[2]}</div></div>`).join('');
+const O=[['¿Y si no encaja?','15 días de prueba y sustitución en un máximo de 7 días, hasta dos veces.'],
+['¿Es legal? ¿Quién responde?','Contrato con una sociedad española, factura con IVA, RGPD y NDA.'],
+['¿Y el horario?','Solape real con la jornada española para reuniones y urgencias.'],
+['¿Qué pasa con la calidad?','Preselección técnica y entrevista opcional antes de empezar.']];
+$('#obj').innerHTML=O.map((o,i)=>`<details${i?'':' open'}><summary>${o[0]}</summary><p>${o[1]}</p></details>`).join('');
+
+/* Tarifas */
+const T=[{n:'Programador senior',m:3600,es:5600},{n:'Programador mid',m:1800,es:4100},{n:'Técnico IT senior',m:3000},{n:'Técnico IT mid',m:1600}];
+$('#prof').innerHTML=T.map((t,i)=>`<option value="${i}">${t.n} · ${fmt(t.m)}/mes</option>`).join('');
+const calc=()=>{const t=T[+$('#prof').value],n=+$('#months').value;let mg=parseFloat($('#margin').value);if(!(mg>=0&&mg<=90))mg=0;
+$('#mlab').textContent=n+' meses';
+$('#oMonth').textContent=fmt(t.m);$('#oTotal').textContent=fmt(t.m*n);$('#oInit').textContent=fmt(t.m*2);
+const mar=t.m*n*mg/100;$('#oMargin').textContent=fmt(mar);$('#oCac').textContent=fmt(mar/3);
+if(t.es){const pct=Math.round((1-t.m/t.es)*100);
+$('#cmp').innerHTML=`<h3 style="margin-top:6px">Coste mensual frente a contratar en España</h3>
+<div class="row"><span>Logic Nearshore</span><div class="t"><i style="width:${t.m/t.es*100}%"></i></div><b>${fmt(t.m)}</b></div>
+<div class="row es"><span>En España (aprox.)</span><div class="t"><i style="width:100%"></i></div><b>~${fmt(t.es)}</b></div>
+<p class="warn" style="margin-top:10px">Estimación propia sin validar: salario bruto backend según Manfred más ~31 % de cotización empresarial, en 12 pagas, sin contar selección ni equipo. Con estas cifras, la diferencia rondaría el ${pct} %. Conviene validarla antes de usarla en anuncios.</p>`}
+else{$('#cmp').innerHTML=`<p class="src" style="margin-top:14px">Para técnicos IT no hay aún una referencia de coste en España. El total y el pago inicial ya sirven para comparar con la oferta actual del cliente.</p>`}};
+['#prof','#months','#margin'].forEach(s=>$(s).addEventListener('input',calc));calc();
+
+/* Personas */
+const PE=[
+{k:'L',n:'Laura',r:'CTO de pyme tecnológica',p:'Prioritaria',msg:'"Tu próximo developer, en 72 horas y en tu horario"',f:[['Empresa','SaaS, startup o scaleup de 15-150 empleados en Madrid o Barcelona'],['Necesita','1 a 3 developers (Full Stack, backend, data) para cumplir el roadmap'],['Dolor','Selección de 2-3 meses, salarios al alza, rotación'],['Miedos','Calidad del código, comunicación, horario'],['Qué la convence','Prueba técnica, entrevista previa, solape horario, sin permanencia'],['Dónde se informa','LinkedIn, comunidades tech, podcasts, newsletters de producto']]},
+{k:'J',n:'Javier',r:'Gerente de consultora o agencia',p:'Segunda ola',msg:'"Escala tu equipo por proyecto, sin contratar fijo"',f:[['Empresa','Consultora, agencia digital o integrador de 10-80 personas'],['Necesita','Reforzar proyectos de clientes con picos de demanda'],['Dolor','Márgenes estrechos; no puede contratar fijo para un proyecto de 6 meses'],['Miedos','Que el perfil no encaje y le haga quedar mal con su cliente'],['Qué le convence','Precio cerrado, alta en 7 días, sustitución garantizada'],['Dónde se informa','LinkedIn, asociaciones sectoriales, recomendaciones']]},
+{k:'M',n:'Marta',r:'Responsable IT en empresa no tecnológica',p:'Segunda ola',msg:'"Tu soporte IT con contrato español y sin complicaciones"',f:[['Empresa','Industria, retail, logística o despacho de 50-500 empleados'],['Necesita','Técnico de sistemas, soporte o un developer de mantenimiento'],['Dolor','Presupuesto limitado; no sabe evaluar perfiles técnicos'],['Miedos','Riesgo legal, depender de alguien que no conoce'],['Qué la convence','Contrato y factura española, RGPD, interlocutor en España'],['Dónde se informa','Google, LinkedIn, proveedores de confianza, ferias']]}];
+$('#ptabs').innerHTML=PE.map((p,i)=>`<button data-i="${i}" aria-pressed="${!i}">${p.n} · ${p.r}</button>`).join('');
+const showP=i=>{const p=PE[i];document.querySelectorAll('#ptabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+$('#persona').innerHTML=`<div class="avatar"><div class="ini">${p.k}</div><h3>${p.n}</h3><p>${p.r} · ${p.p}</p><p class="msg">${p.msg}</p></div><div class="facts">${p.f.map(f=>`<div><small>${f[0]}</small>${f[1]}</div>`).join('')}</div>`};
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showP(+b.dataset.i)});showP(0);
+
+/* Canales */
+const CH=[['LinkedIn, página de empresa','Alta','Credibilidad, contenido de marca, base para anuncios','3 posts/semana','Marketing'],
+['LinkedIn, perfiles de fundadores y comerciales','Alta','Alcance orgánico y relación directa','2-3 posts/semana por persona','Dirección y ventas'],
+['LinkedIn Ads','Alta','Leads segmentados por cargo y empresa','Siempre activa','Marketing'],
+['Google Ads (búsqueda)','Alta','Captar a quien ya busca "outsourcing programadores" o "nearshore"','Siempre activa','Marketing'],
+['ChatGPT Ads','Media','Aparecer cuando una empresa pregunta a ChatGPT cómo contratar o externalizar perfiles IT','Prueba desde la semana 7','Marketing'],
+['Web y blog (SEO)','Alta','Convertir, resolver dudas, posicionar a medio plazo','2 artículos/mes','Marketing'],
+['Email y newsletter','Media','Nutrir leads y reactivar contactos','1 envío/mes + secuencias','Marketing'],
+['Outbound (LinkedIn + email)','Media','Prospección directa a cuentas objetivo','Diario, 20-30 contactos','Ventas'],
+['Eventos y comunidades tech','Media','Confianza y networking en Madrid, Barcelona y Palma','1 evento/mes','Dirección'],
+['YouTube','Baja','Repositorio de vídeos para web y anuncios','Según producción','Marketing'],
+['Instagram, TikTok, X','No','Público poco decisor para este servicio B2B','—','—']];
+const F=['Todos','Alta','Media','Baja','No'];
+$('#cfilter').innerHTML=F.map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}">${f=='No'?'No ahora':f=='Todos'?'Todos':'Prioridad '+f.toLowerCase()}</button>`).join('');
+const showC=f=>{document.querySelectorAll('#cfilter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==f));
+$('#ctable tbody').innerHTML=CH.filter(c=>f=='Todos'||c[1]==f).map(c=>`<tr><td data-l="Canal"><b>${c[0]}</b></td><td data-l="Prioridad"><span class="chip c-${c[1]}">${c[1]=='No'?'No ahora':c[1]}</span></td><td data-l="Rol">${c[2]}</td><td data-l="Frecuencia">${c[3]}</td><td data-l="Responsable">${c[4]}</td></tr>`).join('')};
+$('#cfilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showC(b.dataset.f)});showC('Todos');
+
+/* Contenidos */
+const MX=[['Educar: el problema del talento IT',40,'#0B1E39','"Qué hacer si tu vacante de developer lleva 90 días abierta"'],
+['Demostrar: cómo funciona y cuánto cuesta',25,'#F6A821','"Contratar en Madrid vs nearshore: coste real de un Full Stack senior"'],
+['Prueba social: casos y talento',20,'#3d5a85','"Cómo [cliente] incorporó 2 developers en 10 días"'],
+['Marca y equipo',15,'#c99a3a','"Por qué montamos Logic Nearshore desde Palma"']];
+$('#mix').innerHTML=MX.map(m=>`<div style="width:${m[1]}%;background:${m[2]};color:${/F6A821|c99a3a/.test(m[2])?"#0B1E39":"#fff"}">${m[1]} %</div>`).join('');
+$('#legend').innerHTML=MX.map(m=>`<div style="border-color:${m[2]}"><b>${m[0]}</b><span>${m[3]}</span></div>`).join('');
+
+/* Publicidad */
+const AD=[['Google Ads búsqueda','Captar demanda existente. Palabras clave como "outsourcing programadores", "nearshore España" o "técnico IT externo", con anuncios que lleven a la calculadora.'],
+['LinkedIn Ads captación','Generar leads nuevos: CTO, Head of Engineering, Director IT y gerentes de empresas de 11-500 empleados en Madrid, Barcelona, Valencia y Baleares. Lead Gen Form con la guía descargable.'],
+['ChatGPT Ads (prueba)','Aparecer debajo de las respuestas cuando alguien pregunta a ChatGPT cómo contratar programadores, cuánto cuesta un developer o qué es el nearshore. Anuncios dirigidos solo a empresas, que lleven a la calculadora, y medidos frente a Google Ads por coste por lead.'],
+['Retargeting (LinkedIn + Google Display)','Recuperar visitantes de la web y la calculadora con el precio desde 1.600 €/mes, un caso de cliente y una llamada de 15 minutos.'],
+['Creatividades','Plantillas de diseño y vídeo corto del proceso para todas las campañas.']];
+$('#prio').innerHTML=AD.map((a,i)=>`<div class="card"><div class="num">${i+1}</div><div><h3>${a[0]}</h3><p>${a[1]}</p></div></div>`).join('')+`<p class="warn" style="margin:0">Condición previa: antes de invertir, la web necesita prueba social mínima, los perfiles visibles y el seguimiento de conversiones instalado.</p>`;
+
+/* KPIs */
+const K=[['Alcance','Impresiones LinkedIn (orgánico + pago)','30.000/mes','60.000/mes','LinkedIn Analytics'],
+['Alcance','Seguidores de la página de LinkedIn','500','1.500','LinkedIn Analytics'],
+['Interés','Visitas a la web','1.500/mes','3.000/mes','Google Analytics 4'],
+['Interés','Usos de la calculadora','150/mes','300/mes','GA4 (evento)'],
+['Lead','Leads (formulario, guía, Lead Gen)','15-20/mes','35-50/mes','CRM'],
+['Lead','Coste por lead','< 100 €','< 80 €','Ads + CRM'],
+['Oportunidad','Reuniones comerciales','4-5/mes','10-12/mes','CRM'],
+['Cliente','Contratos iniciados','1-2/mes','3-5/mes','Portal de clientes'],
+['Cliente','Coste de adquisición por cliente','< 2.000 €','< 1.200 €','Ads + CRM'],
+['Retención','Clientes que renuevan o amplían equipo','—','> 60 %','Portal de clientes']];
+$('#kper').innerHTML=['Meses 1-3','Meses 4-6'].map((t,i)=>`<button data-k="${i}" aria-pressed="${!i}">${t}</button>`).join('');
+const showK=k=>{document.querySelectorAll('#kper button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+$('#ktable tbody').innerHTML=K.map(r=>`<tr><td data-l="Etapa">${r[0]}</td><td data-l="KPI">${r[1]}</td><td data-l="Objetivo" class="v">${r[2+k]}</td><td data-l="Herramienta">${r[4]}</td></tr>`).join('')};
+$('#kper').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showK(+b.dataset.k)});showK(0);
+
+/* Próximos pasos */
+const S=['Completar la web: perfiles y tecnologías, tarifas "desde" visibles, FAQ ampliada y un único email de contacto',
+'Conseguir 1 o 2 testimonios o casos de cliente (aunque sean de pilotos con descuento)',
+'Crear la página de empresa en LinkedIn y optimizar los perfiles de fundadores y comerciales',
+'Instalar medición: GA4, LinkedIn Insight Tag, conversiones de Google Ads y un CRM',
+'Producir la guía descargable y el vídeo del proceso',
+'Lanzar Google Ads (semana 3), LinkedIn Ads (semana 5) y la prueba de ChatGPT Ads (semana 7)',
+'Revisar resultados al final del mes 3 y decidir si se amplía la inversión'];
+let done=[];try{done=JSON.parse(localStorage.getItem('ln-steps')||'[]')}catch(e){}
+$('#steps').innerHTML=S.map((s,i)=>`<li><label><input type="checkbox" id="st${i}" data-i="${i}"${done.includes(i)?' checked':''}><span>${s}</span></label></li>`).join('');
+const prog=()=>{const n=document.querySelectorAll('#steps input:checked').length;$('#prog').textContent=`${n} de ${S.length} pasos marcados`};
+$('#steps').addEventListener('change',()=>{const d=[...document.querySelectorAll('#steps input:checked')].map(x=>+x.dataset.i);try{localStorage.setItem('ln-steps',JSON.stringify(d))}catch(e){}prog()});prog();
+
+/* Navegación activa */
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+en.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(s=>io.observe(s));
+}
+</script>
+
+</body></html>
