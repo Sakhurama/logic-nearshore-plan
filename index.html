@@ -107,7 +107,7 @@ details[open] summary::after{content:"\2212"}
 details p{color:var(--mute)}
 .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start}
 label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-select,input[type=number]{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;max-width:22em}
+select{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;max-width:22em}
 input[type=range]{width:100%;accent-color:var(--or);height:32px}
 .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
 .out div{background:var(--soft);border-radius:10px;padding:14px}
@@ -182,7 +182,7 @@ table{font-size:13px}th,td{padding:8px 6px}
 </style>
 
 <nav aria-label="Secciones"><div class="wrap" id="nav">
-<a href="#inicio">Inicio</a><a href="#posicionamiento">Posicionamiento</a><a href="#tarifas">Tarifas</a><a href="#publico">Público</a><a href="#canales">Canales</a><a href="#contenidos">Contenidos</a><a href="#publicidad">Publicidad</a><a href="#kpis">KPIs</a><a href="#pasos">Próximos pasos</a>
+<a href="#inicio">Inicio</a><a href="#posicionamiento">Posicionamiento</a><a href="#tarifas">Tarifas</a><a href="#publico">Público</a><a href="#canales">Canales</a><a href="#contenidos">Contenidos</a><a href="#publicidad">Publicidad</a><!-- <a href="#kpis">KPIs</a> --><a href="#pasos">Próximos pasos</a>
 </div></nav>
 
 <header class="hero band" id="inicio"><div class="wrap">
@@ -228,39 +228,33 @@ table{font-size:13px}th,td{padding:8px 6px}
 
 <section class="band" id="tarifas"><div class="wrap">
 <h2>Precio visible desde 1.600 € al mes</h2>
-<p class="lead">Tarifas de la calculadora web, sin impuestos. Contratos de 4 a 24 meses; el pago inicial es el primer mes más una fianza de una mensualidad.</p>
+<p class="lead">Técnicos IT desde 1.600 € al mes y programadores desde 1.800 €. Compara lo que cuesta un programador o un técnico IT con Logic Nearshore frente a contratarlo en España.</p>
 <div class="sim" style="margin-top:12px">
 <div class="card">
 <label for="prof">Perfil</label>
 <select id="prof"></select>
 <label for="months">Duración del contrato: <span id="mlab"></span></label>
 <input type="range" id="months" min="4" max="24" step="1" value="12">
-<label for="margin">Margen estimado para Logic Nearshore (%)</label>
-<input type="number" id="margin" min="0" max="90" step="1" value="25" inputmode="numeric">
-<p class="src" style="margin-top:6px">El 25 % es un valor de ejemplo: el margen real por perfil está pendiente de confirmar.</p>
 </div>
 <div>
-<div class="out">
-<div><small>Tarifa mensual</small><b id="oMonth"></b></div>
-<div><small>Total del contrato</small><b id="oTotal"></b></div>
-<div><small>Pago inicial</small><b id="oInit"></b></div>
-<div><small>Margen del contrato</small><b id="oMargin"></b></div>
-<div><small>Coste máximo por cliente (regla 3×)</small><b id="oCac"></b></div>
-</div>
+<h3 id="cmpH"></h3>
 <div class="cmp" id="cmp"></div>
+<div class="out" style="margin-top:12px">
+<div><small>Ahorro al mes</small><b id="oMonth"></b></div>
+<div><small id="oTotalL"></small><b id="oTotal"></b></div>
+</div>
+<p class="src" id="cmpSrc" style="margin-top:12px"></p>
 </div>
 </div>
-<div class="grid2" style="margin-top:32px">
-<div>
-<h3>Qué falta en la web antes de lanzar campañas</h3>
+<div style="margin-top:32px">
+<h3>Sugerencias de mejora para la web</h3>
 <ul style="padding-left:20px;margin:6px 0 0">
 <li>Ejemplos de perfiles y tecnologías</li>
 <li>Tarifas "desde" visibles sin abrir la calculadora</li>
 <li>Casos o testimonios de clientes</li>
-<li>Enlaces a redes sociales y un único email de contacto</li>
+<li>Enlaces a redes sociales</li>
+<li>Revisar el proceso de captación de clientes: ahora, para iniciar una contratación, lo primero es crear una cuenta. Se podría simplificar ese paso o permitir el acceso con Google o Microsoft.</li>
 </ul>
-</div>
-<p class="warn" style="align-self:start">Sin prueba social, la publicidad pagada convertirá peor. Estos huecos se cubren en las semanas 1 y 2 de la hoja de ruta.</p>
 </div>
 </div></section>
 
@@ -283,7 +277,7 @@ table{font-size:13px}th,td{padding:8px 6px}
 </div>
 <div class="grid2" style="margin-top:28px">
 <div class="card"><h3>Dos audiencias, dos mensajes</h3><p style="margin:0">La captación de profesionales en Latinoamérica va aparte: una sección "Trabaja con nosotros" en la web y, si el volumen lo pide, una página propia para candidatos. Así el perfil de empresa habla solo a clientes españoles.</p></div>
-<div class="card"><h3>Primeros pasos técnicos</h3><p style="margin:0">Crear la página de empresa en LinkedIn y enlazarla desde la web, instalar LinkedIn Insight Tag y Google Tag con conversiones (calculadora, formulario, contrato iniciado) y unificar el email de contacto.</p></div>
+<div class="card"><h3>Primeros pasos técnicos</h3><p style="margin:0">Crear la página de empresa en LinkedIn y enlazarla desde la web, e instalar LinkedIn Insight Tag y Google Tag con conversiones (calculadora, formulario, contrato iniciado).</p></div>
 </div>
 </div></section>
 
@@ -349,6 +343,8 @@ table{font-size:13px}th,td{padding:8px 6px}
 </div>
 </div></section>
 
+<!-- Sección KPIs oculta hasta tener datos suficientes. Para recuperarla: quitar este comentario,
+el del enlace #kpis en el menú y el del bloque KPIs del script, y devolver #pasos a class="band".
 <section class="band alt" id="kpis"><div class="wrap">
 <h2>El indicador que manda: contratos firmados al mes</h2>
 <p class="lead">El resto dice en qué paso del embudo se pierde gente. Los volúmenes son orientativos y se recalculan cuando se fije el presupuesto; los costes por lead y por cliente valen como límite.</p>
@@ -358,8 +354,9 @@ table{font-size:13px}th,td{padding:8px 6px}
 </div>
 <p class="src" style="margin-top:12px">Un CRM sencillo (HubSpot gratuito o Pipedrive), conversiones en GA4, LinkedIn y Google Ads, y un informe mensual de una página. Si un contrato de 12 meses deja más de 3 veces el coste de adquisición, conviene subir presupuesto.</p>
 </div></section>
+-->
 
-<section class="band" id="pasos"><div class="wrap">
+<section class="band alt" id="pasos"><div class="wrap">
 <h2>Las cuatro primeras semanas son de preparación</h2>
 <p class="lead">Sin ellas, la publicidad convertirá mal. Puedes ir marcando lo que esté hecho.</p>
 <div class="grid2" style="margin-top:12px">
@@ -372,6 +369,7 @@ table{font-size:13px}th,td{padding:8px 6px}
 <ol class="qs">
 <li>¿Qué presupuesto de publicidad quiere asumir Logic Nearshore para la prueba de 3 meses?</li>
 <li>¿Qué margen deja cada perfil? Es necesario para fijar el coste máximo por cliente.</li>
+<li>¿Conviene revisar el precio del técnico IT senior? A 3.000 €/mes ahorra un 25 % frente a un administrador de sistemas senior en España, pero cuesta casi lo mismo que un técnico medio (unos 2.950 €/mes).</li>
 <li>¿Hay ya algún cliente o piloto que pueda servir de caso?</li>
 <li>¿Quién llevará el marketing: equipo interno, freelance o agencia?</li>
 </ol>
@@ -384,6 +382,8 @@ table{font-size:13px}th,td{padding:8px 6px}
 <ul>
 <li>Web de Logic Nearshore y sus condiciones de contratación</li>
 <li>Demócrata: Manfred Tech Career Report 2026 (noviembre 2026)</li>
+<li>Indeed: salario medio de técnico/a de soporte TI en España (agosto 2026)</li>
+<li>Payscale: salario medio de administrador de sistemas senior en España (2026)</li>
 <li>Alcor: salarios de desarrolladores en Latinoamérica 2026 (fuente comercial)</li>
 <li>The Ad Spend: LinkedIn Ads en EMEA (julio 2026, cita Dreamdata 2026)</li>
 <li>LI Solutions: ChatGPT Ads abre el autoservicio en Europa (septiembre 2026)</li>
@@ -431,19 +431,19 @@ const O=[['¿Y si no encaja?','15 días de prueba y sustitución en un máximo d
 $('#obj').innerHTML=O.map((o,i)=>`<details${i?'':' open'}><summary>${o[0]}</summary><p>${o[1]}</p></details>`).join('');
 
 /* Tarifas */
-const T=[{n:'Programador senior',m:3600,es:5600},{n:'Programador mid',m:1800,es:4100},{n:'Técnico IT senior',m:3000},{n:'Técnico IT mid',m:1600}];
-$('#prof').innerHTML=T.map((t,i)=>`<option value="${i}">${t.n} · ${fmt(t.m)}/mes</option>`).join('');
-const calc=()=>{const t=T[+$('#prof').value],n=+$('#months').value;let mg=parseFloat($('#margin').value);if(!(mg>=0&&mg<=90))mg=0;
+const MF='salario bruto medio de un programador backend según el Manfred Tech Career Report 2026';
+const T=[{n:'Programador senior',m:3600,es:5600,src:MF},{n:'Programador mid',m:1800,es:4100,src:MF},
+{n:'Técnico IT senior',m:3000,es:3980,src:'salario bruto medio de un administrador de sistemas senior según Payscale (36.438 € al año, 2026)'},
+{n:'Técnico IT mid',m:1600,es:2950,src:'salario bruto medio de un técnico de soporte TI según Indeed (27.087 € al año, agosto 2026)'}];
+$('#prof').innerHTML=T.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('');
+const calc=()=>{const t=T[+$('#prof').value],n=+$('#months').value,d=t.es-t.m;
 $('#mlab').textContent=n+' meses';
-$('#oMonth').textContent=fmt(t.m);$('#oTotal').textContent=fmt(t.m*n);$('#oInit').textContent=fmt(t.m*2);
-const mar=t.m*n*mg/100;$('#oMargin').textContent=fmt(mar);$('#oCac').textContent=fmt(mar/3);
-if(t.es){const pct=Math.round((1-t.m/t.es)*100);
-$('#cmp').innerHTML=`<h3 style="margin-top:6px">Coste mensual frente a contratar en España</h3>
-<div class="row"><span>Logic Nearshore</span><div class="t"><i style="width:${t.m/t.es*100}%"></i></div><b>${fmt(t.m)}</b></div>
-<div class="row es"><span>En España (aprox.)</span><div class="t"><i style="width:100%"></i></div><b>~${fmt(t.es)}</b></div>
-<p class="warn" style="margin-top:10px">Estimación propia sin validar: salario bruto backend según Manfred más ~31 % de cotización empresarial, en 12 pagas, sin contar selección ni equipo. Con estas cifras, la diferencia rondaría el ${pct} %. Conviene validarla antes de usarla en anuncios.</p>`}
-else{$('#cmp').innerHTML=`<p class="src" style="margin-top:14px">Para técnicos IT no hay aún una referencia de coste en España. El total y el pago inicial ya sirven para comparar con la oferta actual del cliente.</p>`}};
-['#prof','#months','#margin'].forEach(s=>$(s).addEventListener('input',calc));calc();
+$('#cmpH').textContent=`Coste mensual: un ${Math.round(d/t.es*100)} % menos que en España`;
+$('#cmp').innerHTML=`<div class="row"><span>Logic Nearshore</span><div class="t"><i style="width:${t.m/t.es*100}%"></i></div><b>${fmt(t.m)}</b></div>
+<div class="row es"><span>En España</span><div class="t"><i style="width:100%"></i></div><b>~${fmt(t.es)}</b></div>`;
+$('#oMonth').textContent=fmt(d);$('#oTotalL').textContent=`Ahorro en ${n} meses`;$('#oTotal').textContent=fmt(d*n);
+$('#cmpSrc').textContent=`Coste en España aproximado: ${t.src}, más la cotización a la Seguridad Social que paga la empresa (en torno al 31 %).`};
+['#prof','#months'].forEach(s=>$(s).addEventListener('input',calc));calc();
 
 /* Personas */
 const PE=[
@@ -489,7 +489,7 @@ const AD=[['Google Ads búsqueda','Captar demanda existente. Palabras clave como
 ['Creatividades','Plantillas de diseño y vídeo corto del proceso para todas las campañas.']];
 $('#prio').innerHTML=AD.map((a,i)=>`<div class="card"><div class="num">${i+1}</div><div><h3>${a[0]}</h3><p>${a[1]}</p></div></div>`).join('')+`<p class="warn" style="margin:0">Condición previa: antes de invertir, la web necesita prueba social mínima, los perfiles visibles y el seguimiento de conversiones instalado.</p>`;
 
-/* KPIs */
+/* KPIs: oculto junto con la sección #kpis
 const K=[['Alcance','Impresiones LinkedIn (orgánico + pago)','30.000/mes','60.000/mes','LinkedIn Analytics'],
 ['Alcance','Seguidores de la página de LinkedIn','500','1.500','LinkedIn Analytics'],
 ['Interés','Visitas a la web','1.500/mes','3.000/mes','Google Analytics 4'],
@@ -504,15 +504,17 @@ $('#kper').innerHTML=['Meses 1-3','Meses 4-6'].map((t,i)=>`<button data-k="${i}"
 const showK=k=>{document.querySelectorAll('#kper button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
 $('#ktable tbody').innerHTML=K.map(r=>`<tr><td data-l="Etapa">${r[0]}</td><td data-l="KPI">${r[1]}</td><td data-l="Objetivo" class="v">${r[2+k]}</td><td data-l="Herramienta">${r[4]}</td></tr>`).join('')};
 $('#kper').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showK(+b.dataset.k)});showK(0);
+*/
 
 /* Próximos pasos */
-const S=['Completar la web: perfiles y tecnologías, tarifas "desde" visibles, FAQ ampliada y un único email de contacto',
+const S=['Completar la web: perfiles y tecnologías, tarifas "desde" visibles y FAQ ampliada',
 'Conseguir 1 o 2 testimonios o casos de cliente (aunque sean de pilotos con descuento)',
 'Crear la página de empresa en LinkedIn y optimizar los perfiles de fundadores y comerciales',
 'Instalar medición: GA4, LinkedIn Insight Tag, conversiones de Google Ads y un CRM',
 'Producir la guía descargable y el vídeo del proceso',
 'Lanzar Google Ads (semana 3), LinkedIn Ads (semana 5) y la prueba de ChatGPT Ads (semana 7)',
-'Revisar resultados al final del mes 3 y decidir si se amplía la inversión'];
+'Revisar resultados al final del mes 3 y decidir si se amplía la inversión',
+'Simplificar el inicio de la contratación en la web: que crear una cuenta no sea el primer paso, o permitir el acceso con Google o Microsoft'];
 let done=[];try{done=JSON.parse(localStorage.getItem('ln-steps')||'[]')}catch(e){}
 $('#steps').innerHTML=S.map((s,i)=>`<li><label><input type="checkbox" id="st${i}" data-i="${i}"${done.includes(i)?' checked':''}><span>${s}</span></label></li>`).join('');
 const prog=()=>{const n=document.querySelectorAll('#steps input:checked').length;$('#prog').textContent=`${n} de ${S.length} pasos marcados`};
